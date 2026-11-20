@@ -1,13 +1,13 @@
 # syntax=docker/dockerfile:1
 
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 RUN apt-get update \
  && apt-get -y --no-install-recommends install \
    ca-certificates \
    curl \
    locales \
-   p7zip-full \
+   7zip \
    unrar \
    unzip \
    xz-utils \
