@@ -1,9 +1,11 @@
 # Based on https://github.com/frosty5689/docker-hath.
-FROM eclipse-temurin:8-jre-alpine
+ARG TEMURIN_VERSION="8u512-b09-jre-alpine-3.24"
+
+FROM eclipse-temurin:${TEMURIN_VERSION}
 
 LABEL maintainer="FlandreDaisuki <github@flandre.tw>"
 
-ARG HATH_VERSION=1.6.5
+ARG HATH_VERSION="1.6.6"
 LABEL hath.client.version="${HATH_VERSION}"
 
 RUN apk add --no-cache ca-certificates tzdata libgcc \
