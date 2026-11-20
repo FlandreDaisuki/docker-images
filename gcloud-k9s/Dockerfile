@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # https://console.cloud.google.com/artifacts/docker/google.com:cloudsdktool/us/gcr.io/google-cloud-cli
-ARG GOOGLE_CLOUD_CLI_VERSION="557.0.0-stable"
+ARG GOOGLE_CLOUD_CLI_VERSION="594.0.0-stable"
 
 FROM gcr.io/google.com/cloudsdktool/google-cloud-cli:${GOOGLE_CLOUD_CLI_VERSION}
 
@@ -9,7 +9,7 @@ ARG TARGETOS
 ARG TARGETARCH
 
 # https://github.com/derailed/k9s/releases/
-ENV K9S_VERSION="0.50.18"
+ARG K9S_VERSION="0.51.0"
 
 WORKDIR /tmp
 
