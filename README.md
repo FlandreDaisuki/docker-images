@@ -83,6 +83,8 @@ qrcode-decode() {
 
 ## virustotal
 
+The [vt-cli 1.3.1 release](https://github.com/VirusTotal/vt-cli/releases/tag/1.3.1) has no Linux ARM64 binary. This image supports `linux/amd64` only.
+
 ```sh
 # run once for initialize
 docker run --rm -it \

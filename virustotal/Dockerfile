@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1
 
-ARG DEBIAN_VERSION="13.2-slim"
+ARG DEBIAN_VERSION="13.7-slim"
 
 FROM debian:${DEBIAN_VERSION}
 
-ENV VT_CLI_VERSION="1.2.0"
+ARG VT_CLI_VERSION="1.3.1"
 
 RUN groupadd -g 1000 user \
  && useradd -m -u 1000 -g user -s /bin/bash user \
