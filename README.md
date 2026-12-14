@@ -4,6 +4,7 @@ My utility docker images
 
 - [extract](#extract)
 - [gcloud-k9s](#gcloud-k9s)
+- [cloudflare-cli](#cloudflare-cli)
 - [qrcode](#qrcode)
 - [virustotal](#virustotal)
 - [bw-cli](#bw-cli)
@@ -33,6 +34,35 @@ alias k9s='docker run --rm -it \
   -w "/$(basename $PWD)" \
   --volumes-from gcloud-config \
   ghcr.io/flandredaisuki/docker-images/gcloud-k9s k9s'
+```
+
+## cloudflare-cli
+
+This image uses the official [Cloudflare CLI](https://developers.cloudflare.com/cf/get-started/) and [pnpm base image](https://github.com/pnpm/pnpm/blob/main/docker/README.md). The default user is `user` (UID 1000).
+
+The base image uses Debian slim. The Alpine base cannot run `workerd`, which is required for local Workers development. Use Alpine when `workerd` supports musl.
+
+Git tag `cloudflare-cli-v1.1.0` builds image tags `1.1.0` and `latest` with `cf@1.1.0`. For a file change, the build uses `CF_VERSION` from the Dockerfile.
+
+`cf` can [read credentials from `.env` and `.env.local`](https://developers.cloudflare.com/cf/get-started/#load-credentials-from-a-env-file). Save these values in `.env.local` in the current directory. Keep this file out of version control.
+
+```dotenv
+CLOUDFLARE_API_TOKEN=<API_TOKEN>
+CLOUDFLARE_ACCOUNT_ID=<ACCOUNT_ID>
+```
+
+```sh
+chmod 600 .env.local
+
+alias cf='docker run --rm -it \
+  -u "$(id -u):$(id -g)" \
+  -e HOME=/tmp \
+  -v "$(pwd):/app" \
+  --mount "type=bind,source=$(pwd)/.env.local,target=/app/.env.local,readonly" \
+  ghcr.io/flandredaisuki/docker-images/cloudflare-cli \
+  cf'
+
+cf zones list
 ```
 
 ## qrcode
